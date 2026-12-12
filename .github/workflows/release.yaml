@@ -25,7 +25,7 @@ permissions:
 jobs:
   candidate:
     name: Resolve Release Candidate
-    uses: tars-cloud/actions/.github/workflows/rust-release-candidate.yaml@e237e0ca8fbf31df927e9418d6b94dd81a462a35 # v4.0.0
+    uses: tars-cloud/actions/.github/workflows/rust-release-candidate.yaml@27cdc4752833575b5e7fb5248969a3f05dc219ed # v4.2.0
     with:
       commit-sha: ${{ github.sha }}
       recover-pending: ${{ inputs.recover-pending || false }}
