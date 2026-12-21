@@ -12,6 +12,20 @@ updates:
       day: "sunday"
       time: "00:00"
       timezone: "Australia/Sydney"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "tars-cloud/*"
+    groups:
+      tars-cloud-actions:
+        patterns:
+          - "tars-cloud/*"
+      github-actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     assignees:
       - "MAHDTech"
     labels:
@@ -33,6 +47,15 @@ updates:
       day: "sunday"
       time: "00:00"
       timezone: "Australia/Sydney"
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     assignees:
       - "MAHDTech"
     labels:
