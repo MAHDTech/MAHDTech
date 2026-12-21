@@ -25,7 +25,7 @@ permissions:
 jobs:
   candidate:
     name: Resolve Release Candidate
-    uses: tars-cloud/actions/.github/workflows/rust-release-candidate.yaml@e237e0ca8fbf31df927e9418d6b94dd81a462a35 # v4.0.0
+    uses: tars-cloud/actions/.github/workflows/rust-release-candidate.yaml@27cdc4752833575b5e7fb5248969a3f05dc219ed # v4.2.0
     with:
       commit-sha: ${{ github.sha }}
       recover-pending: ${{ inputs.recover-pending || false }}
@@ -34,7 +34,7 @@ jobs:
     name: Prepare Release PR
     needs: candidate
     if: needs.candidate.outputs.prepare-ready == 'true'
-    uses: tars-cloud/actions/.github/workflows/rust-release-prepare.yaml@e237e0ca8fbf31df927e9418d6b94dd81a462a35 # v4.0.0
+    uses: tars-cloud/actions/.github/workflows/rust-release-prepare.yaml@27cdc4752833575b5e7fb5248969a3f05dc219ed # v4.2.0
     with:
       commit-sha: ${{ github.sha }}
     secrets:
@@ -78,7 +78,7 @@ jobs:
       contents: write
       pull-requests: read
       actions: read
-    uses: tars-cloud/actions/.github/workflows/rust-release-publish.yaml@e237e0ca8fbf31df927e9418d6b94dd81a462a35 # v4.0.0
+    uses: tars-cloud/actions/.github/workflows/rust-release-publish.yaml@27cdc4752833575b5e7fb5248969a3f05dc219ed # v4.2.0
     with:
       commit-sha: ${{ needs.candidate.outputs.commit-sha }}
       recovery: ${{ needs.candidate.outputs.recovery == 'true' }}
@@ -92,7 +92,7 @@ jobs:
       - candidate
       - publish
     if: needs.candidate.outputs.recovery == 'true'
-    uses: tars-cloud/actions/.github/workflows/rust-release-prepare.yaml@e237e0ca8fbf31df927e9418d6b94dd81a462a35 # v4.0.0
+    uses: tars-cloud/actions/.github/workflows/rust-release-prepare.yaml@27cdc4752833575b5e7fb5248969a3f05dc219ed # v4.2.0
     with:
       commit-sha: ${{ github.sha }}
     secrets:
