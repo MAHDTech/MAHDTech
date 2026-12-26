@@ -27,7 +27,7 @@ jobs:
     steps:
       - id: setup_project
         name: Set Up Project
-        uses: tars-cloud/actions/composite/setup-project@27cdc4752833575b5e7fb5248969a3f05dc219ed # v4.2.0
+        uses: tars-cloud/actions/composite/setup-project@d25304a22820375753d3ae83ee964d71649642fc # v5.0.0
         with:
           fetch-depth: 0
           s3-endpoint: ${{ vars.TARS_CLOUD_S3_ENDPOINT }}
@@ -54,7 +54,7 @@ jobs:
 
       - id: run_slop
         name: Execute Slop CLI to Compile README
-        uses: tars-cloud/actions/composite/run-devenv@27cdc4752833575b5e7fb5248969a3f05dc219ed # v4.2.0
+        uses: tars-cloud/actions/composite/run-devenv@d25304a22820375753d3ae83ee964d71649642fc # v5.0.0
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
