@@ -24,7 +24,7 @@ concurrency:
 jobs:
   cargo-crap:
     name: Cargo CRAP
-    uses: tars-cloud/actions/.github/workflows/cargo-crap.yaml@27cdc4752833575b5e7fb5248969a3f05dc219ed # v4.2.0
+    uses: tars-cloud/actions/.github/workflows/cargo-crap.yaml@d25304a22820375753d3ae83ee964d71649642fc # v5.0.0
     with:
       post-comment: true
     secrets:
